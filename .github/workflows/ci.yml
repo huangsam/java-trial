@@ -11,13 +11,13 @@ permissions:
 
 jobs:
   java-build:
-    name: Java 25
+    name: Java
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
-      - name: Set up Java 25
+      - name: Set up Java
         uses: actions/setup-java@v6
         with:
           java-version: '25'
@@ -25,4 +25,4 @@ jobs:
           cache: 'gradle'
       - name: Build source with Gradle
         run: |
-          gradle build
+          ./gradlew build
