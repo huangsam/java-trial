@@ -7,8 +7,8 @@ import com.google.common.cache.LoadingCache;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.time.Duration;
 import java.util.concurrent.ExecutionException;
-import java.util.concurrent.TimeUnit;
 
 /**
  * Demonstrates Guava's LoadingCache for efficient data retrieval and expiry.
@@ -24,7 +24,7 @@ public class CacheManager {
     public CacheManager() {
         this.cache = CacheBuilder.newBuilder()
                 .maximumSize(100)
-                .expireAfterWrite(10, TimeUnit.MINUTES)
+                .expireAfterWrite(Duration.ofMinutes(10))
                 .recordStats()
                 .build(new CacheLoader<>() {
                     @Override
